@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #7dd3fc; /* light blue (same as sky-300) */
+
+  --animate-fade-up: fade-up 0.8s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-900 text-slate-300 antialiased;
+  }
+  h1 {
+    @apply text-4xl font-bold text-slate-100 sm:text-5xl;
+  }
+  h2 {
+    @apply text-2xl font-semibold text-slate-100;
+  }
+}
+
+.collapsible {
+  interpolate-size: allow-keywords;
+}
+
+.collapsible::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 300ms ease,
+    content-visibility 300ms allow-discrete;
+}
+
+.collapsible[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible::details-content {
+    transition: none;
+  }
+}
