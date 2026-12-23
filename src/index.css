@@ -19,9 +19,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   body {
-    @apply bg-slate-900 text-slate-300 antialiased;
+    @apply overflow-x-clip bg-slate-900 text-slate-300 antialiased;
   }
   h1 {
     @apply text-4xl font-bold text-slate-100 sm:text-5xl;
